@@ -19,7 +19,7 @@ GRU单元
 - `def __init__(self, wx_size, wh_size, h_size, bias_size=None, context=None)`  
 wx_size, wh_size, h_size, bias_size均为二元元组，context为1*di_hid的矩阵  
 - `def apply(self, x_sequences, activate_type='tanh')`  
-x_sequences为输入序列，（eg.一个vocab_size*emb_size的矩阵），输出所有的隐层结果，ndim=(n_step*1*di_hid)  
+x_sequences为输入序列，（eg.一个vocab_size*emb_size的矩阵）, 输出所有的隐层结果，ndim=(n_step*1*di_hid)  
 - `def merge_out(self, x_sequences, wm_size, activate_type='tanh')`  
 x_sequences为输入序列，根据输入序列调用apply求得隐层，使用隐层，最近输入，[context]的concate结果，进行线性变换并输入，输出结果为矩阵（Note: 未做分类处理）  
 
