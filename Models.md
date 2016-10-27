@@ -31,6 +31,50 @@
 - `def apply(self, indexs)`  
 输入imatrix类型的index，返回embedding值  
 
+## 3. Gate  
+
+### 1) attributes  
+
+- `self._if_bias`：标识是否使用偏置  
+- `self._context`：标识是否使用内容  
+- `self._activate_type`：标识激活函数类型  
+- `self.weight_xt`  
+- `self.weight_htm1`  
+- `self.bias`  
+- `self.weight_context`  
+
+### 2) functions  
+
+- `def __init__(self, input_size, hidden_size, if_bias=True, context=None, activate_type='sigmoid')`  
+input_size, hidden_size都是二元元组，context为一个tensor类型的变量  
+- `def apply(self, xt, htm1)`  
+
+## 4. GRUUnit  
+
+### 1) attriubtes  
+
+- `self._if_bias`：标识是否使用偏置  
+- `self._context`：标识是否有context  
+- `self._activate_type`：标识激活函数类型  
+- `self.reset_gate`：GRU的重置门  
+- `self.update_gate`：GRU的更新门  
+- `self.weight_xt`  
+- `self.weight_htm1`  
+- `self.hidden0`：隐层初始值  
+- `self.bias`  
+- `self.weight_context`  
+- `self.weight_merge_out`  
+- `self.bias_merge_out`  
+
+### 2) functions  
+
+- `def __init__(self, input_size, hidden_size, if_bias=True, context=None, activate_type='tanh')`  
+input_size, hidden_size均为二元元组  
+- `def apply(self, sequences)`  
+sequences为tensor3类型变量，每一维为一个step t的矩阵输入，函数返回一个tensor3类型的变量  
+- `def merge_out(self, sequences, w_mo_size, merge_out_size)`  
+sequences为tensor3类型变量，首先调用apply生成tensor3类型的hidden，然后和sequences以及context进行context，乘以权重，加上偏置后输出一个tensor3类型的变量  
+
 ## 3. Pooling  
 
 ### 1) attributes  
