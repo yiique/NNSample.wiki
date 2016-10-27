@@ -10,8 +10,8 @@
 
 - `def __init__(self, if_shared=True)`  
 - `def new(self, value)`  
-value为list格式的参数值，返回一个floatX类型的参数
+value为list格式的参数值，返回floatX类型的参数
 - `def constant(self, size, value=0)`  
-size为二元元组，value为指定的常量值  
+size为二元元组，value为指定的常量值，返回floatX类型的参数  
 - `def uniform(self, size, low=-1.0, high=1.0)`  
-size为二元元组，low和high分别为最小／最大值
+size为二元元组，low和high分别为最小／最大值，返回floatX类型的参数  
