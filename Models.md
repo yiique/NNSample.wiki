@@ -75,7 +75,7 @@ sequences为tensor3类型变量，每一维为一个step t的矩阵输入，函�
 - `def merge_out(self, sequences, w_mo_size, merge_out_size)`  
 sequences为tensor3类型变量，首先调用apply生成tensor3类型的hidden，然后和sequences以及context进行context，乘以权重，加上偏置后输出一个tensor3类型的变量  
 
-## 3. Pooling  
+## 5. Pooling  
 
 ### 1) attributes  
 
