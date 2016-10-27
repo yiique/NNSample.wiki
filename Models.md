@@ -17,3 +17,16 @@
 指定输入和输出的size，初始化参数  
 - `def apply(self, unit_input)`  
 输入为TensorType，经过计算后输出一个TensorType类输出  
+
+## 2. Embedding  
+
+### 1) attributes  
+
+- `self.emb`：embedding矩阵  
+
+### 2) functions  
+
+- `def __init__(self, emb_size)`  
+设定size，初始化一个embedding  
+- `def apply(self, indexs)`  
+输入imatrix类型的index，返回embedding值  
