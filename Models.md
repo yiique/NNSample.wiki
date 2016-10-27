@@ -30,3 +30,17 @@
 设定size，初始化一个embedding  
 - `def apply(self, indexs)`  
 输入imatrix类型的index，返回embedding值  
+
+## 3. Pooling  
+
+### 1) attributes  
+
+-  `self.funcs`：字典类attribute，记录不同的pooling方法名和对应的内部函数
+
+### 2) functions  
+
+- `def __init__(self)`  
+- `def apply(self, func_input, pooling_type='mean', axis=0)`  
+输入TensorType类型的输入，输出池化结果，默认池化方法为mean，axis为0  
+- `def _max(self, func_input, axis)`  
+- `def _mean(self, func_input, axis)`  
