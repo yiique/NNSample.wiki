@@ -5,6 +5,7 @@
 ### 1) attributes  
 
 - `_if_shared`：标识生成的参数是否是theano.shared类型，默认为True，设置False时返回numpy.array  
+
 ### 2) functions  
 
 - `def __init__(self, if_shared=True)`  
